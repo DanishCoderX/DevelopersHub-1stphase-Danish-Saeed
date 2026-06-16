@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Listing - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-search-wrapper">
+                    <div class="header-search">
+                        <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+                        <div class="search-category">
+                            <select id="searchCategory">
+                                <option value="all">All category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                            </select>
+                        </div>
+                        <button class="search-btn" onclick="performSearch()">Search</button>
+                    </div>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <div class="search-item" onclick="selectSearchItem('Mobile phones')">Mobile phones</div>
+                        <div class="search-item" onclick="selectSearchItem('Laptops & computers')">Laptops & computers</div>
+                        <div class="search-item" onclick="selectSearchItem('Smart watches')">Smart watches</div>
+                        <div class="search-item" onclick="selectSearchItem('Headphones')">Headphones</div>
+                    </div>
+                </div>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <div class="header-nav-left">
+                    <div class="nav-menu-icon">
+                        <span class="hamburger">☰</span>
+                        <a href="categories.html">All category</a>
+                    </div>
+                    <a href="product-listing.html?filter=hot-offers">Hot offers</a>
+                    <a href="product-listing.html?filter=gift-boxes">Gift boxes</a>
+                    <a href="product-listing.html?filter=projects">Projects</a>
+                    <a href="product-listing.html?filter=menu-item">Menu item</a>
+                    <a href="about.html">About</a>
+                    <a href="help.html" class="has-dropdown">Help ▾</a>
+                </div>
+                <div class="header-nav-right">
+                    <span class="nav-link">English, USD ▾</span>
+                    <span class="nav-link">Ship to 🇩🇪 ▾</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding-top: 10px;">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                <a href="categories.html">Clothings</a> <span>›</span>
+                <a href="categories.html?category=men">Men's wear</a> <span>›</span>
+                Summer clothing
+            </div>
+
+            <div class="listing-page">
+                <aside class="filter-sidebar">
+                    <div class="filter-group">
+                        <div class="filter-group-header" onclick="toggleFilter(this)">
+                            <h4>Category</h4>
+                            <span class="toggle-icon">▴</span>
+                        </div>
+                        <div class="filter-content">
+                            <a href="product-listing.html?category=mobile-accessory" style="display:block;font-size:14px;color:#1c1c1c;margin-bottom:6px;">Mobile accessory</a>
+                            <a href="product-listing.html?category=electronics" style="display:block;font-size:14px;color:#1c1c1c;margin-bottom:6px;">Electronics</a>
+                            <a href="product-listing.html?category=smartphones" style="display:block;font-size:14px;color:#1c1c1c;margin-bottom:6px;">Smartphones</a>
+                            <a href="product-listing.html?category=modern-tech" style="display:block;font-size:14px;color:#1c1c1c;margin-bottom:6px;">Modern tech</a>
+                            <a href="#" class="see-all">See all</a>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-header" onclick="toggleFilter(this)">
+                            <h4>Brands</h4>
+                            <span class="toggle-icon">▴</span>
+                        </div>
+                        <div class="filter-content">
+                            <label><input type="checkbox" checked> Samsung</label>
+                            <label><input type="checkbox" checked> Apple</label>
+                            <label><input type="checkbox"> Huawei</label>
+                            <label><input type="checkbox" checked> Pocco</label>
+                            <label><input type="checkbox"> Lenovo</label>
+                            <a href="#" class="see-all">See all</a>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-header" onclick="toggleFilter(this)">
+                            <h4>Features</h4>
+                            <span class="toggle-icon">▴</span>
+                        </div>
+                        <div class="filter-content">
+                            <label><input type="checkbox" checked> Metallic</label>
+                            <label><input type="checkbox"> Plastic cover</label>
+                            <label><input type="checkbox"> 8GB Ram</label>
+                            <label><input type="checkbox"> Super power</label>
+                            <label><input type="checkbox"> Large Memory</label>
+                            <a href="#" class="see-all">See all</a>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-header" onclick="toggleFilter(this)">
+                            <h4>Price range</h4>
+                            <span class="toggle-icon">▴</span>
+                        </div>
+                        <div class="filter-content">
+                            <div class="price-range">
+                                <input type="range" class="range-slider" min="0" max="999999" value="500000">
+                            </div>
+                            <div class="price-inputs">
+                                <div>
+                                    <label>Min</label>
+                                    <input type="number" value="0" placeholder="0">
+                                </div>
+                                <div>
+                                    <label>Max</label>
+                                    <input type="number" value="999999" placeholder="999999">
+                                </div>
+                            </div>
+                            <button class="btn-apply-filter" onclick="applyFilters()">Apply</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="product-main">
+                    <div class="product-header">
+                        <span class="result-count">12,911 items in <b>Mobile accessory</b></span>
+                        <div class="product-header-actions">
+                            <label class="verified-checkbox">
+                                <input type="checkbox"> Verified only
+                            </label>
+                            <select class="sort-select">
+                                <option>Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option>Newest</option>
+                            </select>
+                            <div class="view-toggle">
+                                <button class="active" onclick="setView('grid')">▦</button>
+                                <button onclick="setView('list')">☰</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="active-filters">
+                        <div class="filter-tag">Samsung <span class="remove-tag" onclick="this.parentElement.remove()">×</span></div>
+                        <div class="filter-tag">Apple <span class="remove-tag" onclick="this.parentElement.remove()">×</span></div>
+                        <div class="filter-tag">Metallic <span class="remove-tag" onclick="this.parentElement.remove()">×</span></div>
+                        <span class="clear-all-filters" onclick="clearAllFilters()">Clear all filter</span>
+                    </div>
+
+                    <div class="product-grid" id="productGrid">
+                        <a href="product-detail.html?id=301" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/phone1.png" alt="Phone" onerror="this.parentElement.innerHTML='<span style=font-size:60px>📱</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="301" onclick="event.preventDefault(); toggleWishlist(301);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$99.50</span>
+                                <span class="old-price">$1128.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">7.5</span>
+                            </div>
+                            <p class="card-name">GoPro HERO6 4K Action Camera - Black</p>
+                        </a>
+                        <a href="product-detail.html?id=302" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/phone2.png" alt="Phone" onerror="this.parentElement.innerHTML='<span style=font-size:60px>📱</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="302" onclick="event.preventDefault(); toggleWishlist(302);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$99.50</span>
+                                <span class="old-price">$1128.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★☆☆</span>
+                                <span class="rating-num">5.9</span>
+                            </div>
+                            <p class="card-name">Smartphone Pro Max 128GB - Black</p>
+                        </a>
+                        <a href="product-detail.html?id=303" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/phone.png" alt="Phone" onerror="this.parentElement.innerHTML='<span style=font-size:60px>📱</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="303" onclick="event.preventDefault(); toggleWishlist(303);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$99.50</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">7.5</span>
+                            </div>
+                            <p class="card-name">Wireless Earbuds Pro - White</p>
+                        </a>
+                        <a href="product-detail.html?id=304" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/laptop.png" alt="Laptop" onerror="this.parentElement.innerHTML='<span style=font-size:60px>💻</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="304" onclick="event.preventDefault(); toggleWishlist(304);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$999.00</span>
+                                <span class="old-price">$1299.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">9.1</span>
+                            </div>
+                            <p class="card-name">Ultrabook Laptop 15-inch - Silver</p>
+                        </a>
+                        <a href="product-detail.html?id=305" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/camera.png" alt="Camera" onerror="this.parentElement.innerHTML='<span style=font-size:60px>📷</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="305" onclick="event.preventDefault(); toggleWishlist(305);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$449.50</span>
+                                <span class="old-price">$599.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.2</span>
+                            </div>
+                            <p class="card-name">DSLR Camera 24MP - Black</p>
+                        </a>
+                        <a href="product-detail.html?id=306" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/smartwatch.png" alt="Watch" onerror="this.parentElement.innerHTML='<span style=font-size:60px>⌚</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="306" onclick="event.preventDefault(); toggleWishlist(306);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$299.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">9.5</span>
+                            </div>
+                            <p class="card-name">Smart Watch Series 5 - Space Gray</p>
+                        </a>
+                        <a href="product-detail.html?id=307" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/jeans-bag.png" alt="Bag" onerror="this.parentElement.innerHTML='<span style=font-size:60px>👜</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="307" onclick="event.preventDefault(); toggleWishlist(307);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$49.50</span>
+                                <span class="old-price">$79.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.0</span>
+                            </div>
+                            <p class="card-name">Leather Messenger Bag - Brown</p>
+                        </a>
+                        <a href="product-detail.html?id=308" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/headset.png" alt="Headphones" onerror="this.parentElement.innerHTML='<span style=font-size:60px>🎧</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="308" onclick="event.preventDefault(); toggleWishlist(308);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$159.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-num">9.0</span>
+                            </div>
+                            <p class="card-name">Noise Cancelling Headphones - Black</p>
+                        </a>
+                        <a href="product-detail.html?id=309" class="product-card-grid">
+                            <div class="card-img">
+                                <img src="images/phone2.png" alt="Tablet" onerror="this.parentElement.innerHTML='<span style=font-size:60px>📱</span>';">
+                            </div>
+                            <button class="wishlist-btn" data-product-id="309" onclick="event.preventDefault(); toggleWishlist(309);">♡</button>
+                            <div class="price-row">
+                                <span class="price">$499.00</span>
+                                <span class="old-price">$649.00</span>
+                            </div>
+                            <div class="rating-row">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-num">8.7</span>
+                            </div>
+                            <p class="card-name">Tablet Pro 11-inch - WiFi</p>
+                        </a>
+                    </div>
+
+                    <div class="pagination">
+                        <select class="show-select">
+                            <option>Show 10</option>
+                            <option>Show 20</option>
+                            <option>Show 50</option>
+                        </select>
+                        <button class="page-btn">‹</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="newsletter-section">
+            <div class="container">
+                <h3>Subscribe on our newsletter</h3>
+                <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" placeholder="Email">
+                    <button class="btn-subscribe" onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">
+                            <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                        </span>
+                        Brand
+                    </div>
+                    <p>Best information about the company gies here but now lorem ipsum is</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <img src="images/facebook.png" alt="Facebook">
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <img src="images/twitter.png" alt="Twitter">
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <img src="images/linkedin.png" alt="LinkedIn">
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <img src="images/instagram.jpg" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <img src="images/youtube.png" alt="YouTube">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="stores.html">Find store</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Partnership</h4>
+                    <a href="partnership.html">About Us</a>
+                    <a href="partnership.html">Find store</a>
+                    <a href="partnership.html">Categories</a>
+                    <a href="partnership.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="refund.html">Money Refund</a>
+                    <a href="shipping.html">Shipping</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+                <div class="footer-column">
+                    <h4>For users</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                    <a href="settings.html">Settings</a>
+                    <a href="orders.html">My Orders</a>
+                </div>
+                <div class="footer-column footer-apps">
+                    <h4>Get app</h4>
+                    <a href="#" class="app-badge">
+                        <img src="images/appstore.png" alt="App Store">
+                    </a>
+                    <a href="#" class="app-badge">
+                        <img src="images/google.png" alt="Google Play">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

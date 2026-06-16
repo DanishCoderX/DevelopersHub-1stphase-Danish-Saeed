@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 60vh;">
+        <div class="container" style="padding-top: 20px;">
+            <div class="cart-page">
+                <h2>My cart (<span id="cartItemCount">0</span>)</h2>
+
+                <!-- Empty cart message -->
+                <div id="emptyCartMessage" style="text-align: center; padding: 60px 20px; display: none;">
+                    <div style="font-size: 64px; margin-bottom: 20px;">🛒</div>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Your cart is empty</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 20px;">Looks like you haven't added any items to your cart yet.</p>
+                    <a href="index.html" style="display: inline-block; padding: 10px 24px; background: var(--primary-blue); color: white; border-radius: 6px; font-weight: 500;">
+                        Start Shopping
+                    </a>
+                </div>
+
+                <div id="cartContent">
+                    <div class="cart-layout">
+                        <div class="cart-items">
+                            <div class="cart-items-wrapper" id="cartItemsContainer">
+                                <!-- Cart items will be dynamically inserted here -->
+                            </div>
+
+                            <div class="cart-footer-actions">
+                                <a href="index.html" class="btn-back-shop">← Back to shop</a>
+                                <button class="btn-remove-all" onclick="removeAllItems()">Remove all</button>
+                            </div>
+
+                            <div class="cart-features">
+                                <div class="cart-feature">
+                                    <div class="feature-icon">🔒</div>
+                                    <div class="feature-text">
+                                        <h5>Secure payment</h5>
+                                        <p>Your payment info is safe</p>
+                                    </div>
+                                </div>
+                                <div class="cart-feature">
+                                    <div class="feature-icon">💬</div>
+                                    <div class="feature-text">
+                                        <h5>Customer support</h5>
+                                        <p>24/7 dedicated support</p>
+                                    </div>
+                                </div>
+                                <div class="cart-feature">
+                                    <div class="feature-icon">📦</div>
+                                    <div class="feature-text">
+                                        <h5>Free delivery</h5>
+                                        <p>On orders over $100</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-summary" id="cartSummary">
+                            <div class="coupon-box">
+                                <h4>Have a coupon?</h4>
+                                <div class="coupon-input">
+                                    <input type="text" id="couponInput" placeholder="Add coupon">
+                                    <button class="btn-apply" onclick="applyCoupon()">Apply</button>
+                                </div>
+                                <div id="couponMessage" style="font-size: 12px; margin-top: 5px; color: var(--green); display: none;"></div>
+                            </div>
+                            <div class="summary-box">
+                                <div class="summary-row">
+                                    <span class="label">Subtotal:</span>
+                                    <span class="value" id="subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="label">Discount:</span>
+                                    <span class="value discount" id="discount">- $0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span class="label">Tax (10%):</span>
+                                    <span class="value tax" id="tax">+ $0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span class="label">Total:</span>
+                                    <span class="value" id="total">$0.00</span>
+                                </div>
+                                <button class="btn-checkout" onclick="proceedToCheckout()">Checkout</button>
+                                <div class="payment-icons">
+                                    <span class="pay-icon">💳</span>
+                                    <span class="pay-icon">VISA</span>
+                                    <span class="pay-icon">MC</span>
+                                    <span class="pay-icon">PayPal</span>
+                                    <span class="pay-icon">Apple</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saved for later section -->
+                    <div class="saved-section" id="savedSection" style="display: none;">
+                        <h3>Saved for later</h3>
+                        <div class="saved-grid" id="savedItemsContainer">
+                            <!-- Saved items will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">
+                            <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                        </span>
+                        Brand
+                    </div>
+                    <p>Best information about the company gies here but now lorem ipsum is</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <img src="images/facebook.png" alt="Facebook">
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <img src="images/twitter.png" alt="Twitter">
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <img src="images/linkedin.png" alt="LinkedIn">
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <img src="images/instagram.jpg" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <img src="images/youtube.png" alt="YouTube">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="stores.html">Find store</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Partnership</h4>
+                    <a href="partnership.html">About Us</a>
+                    <a href="partnership.html">Find store</a>
+                    <a href="partnership.html">Categories</a>
+                    <a href="partnership.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="refund.html">Money Refund</a>
+                    <a href="shipping.html">Shipping</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+                <div class="footer-column">
+                    <h4>For users</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                    <a href="settings.html">Settings</a>
+                    <a href="orders.html">My Orders</a>
+                </div>
+                <div class="footer-column footer-apps">
+                    <h4>Get app</h4>
+                    <a href="#" class="app-badge">
+                        <img src="images/appstore.png" alt="App Store">
+                    </a>
+                    <a href="#" class="app-badge">
+                        <img src="images/google.png" alt="Google Play">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // ========================================
+        // CART PAGE SPECIFIC LOGIC
+        // ========================================
+        
+        let couponApplied = false;
+        let couponDiscount = 0;
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const emptyCartMessage = document.getElementById('emptyCartMessage');
+            const cartContent = document.getElementById('cartContent');
+            const cartItemCount = document.getElementById('cartItemCount');
+            
+            // Update cart count
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (cartItemCount) cartItemCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                // Show empty cart message
+                if (emptyCartMessage) emptyCartMessage.style.display = 'block';
+                if (cartContent) cartContent.style.display = 'none';
+                updateSummary(0, 0, 0, 0);
+                return;
+            }
+            
+            // Show cart content
+            if (emptyCartMessage) emptyCartMessage.style.display = 'none';
+            if (cartContent) cartContent.style.display = 'block';
+            
+            // Render cart items
+            if (cartItemsContainer) {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="cart-item" data-product-id="${item.id}">
+                        <div class="item-img">
+                            <img src="${item.image || 'images/placeholder.jpg'}" 
+                                 alt="${item.name}" 
+                                 onerror="this.parentElement.innerHTML='<span style=font-size:30px>📦</span>';">
+                        </div>
+                        <div class="item-info">
+                            <h4 class="item-name">${item.name}</h4>
+                            <p class="item-details">
+                                Size: ${item.size || 'medium'}, 
+                                Color: ${item.color || 'blue'}, 
+                                Material: ${item.material || 'Standard'}<br>
+                                Seller: ${item.seller || 'Artel Market'}
+                            </p>
+                            <div class="item-actions">
+                                <button class="btn-remove" onclick="removeFromCart(${item.id})">Remove</button>
+                                <button class="btn-save-later" onclick="saveForLater(${item.id})">Save for later</button>
+                            </div>
+                        </div>
+                        <div class="item-right">
+                            <span class="item-price">$${(item.price * item.quantity).toFixed(2)}</span>
+                            <select class="qty-select" onchange="updateQuantity(${item.id}, parseInt(this.value))">
+                                ${[1,2,3,4,5,6,7,8,9,10].map(qty => 
+                                    `<option value="${qty}" ${item.quantity === qty ? 'selected' : ''}>Qty: ${qty}</option>`
+                                ).join('')}
+                            </select>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const discount = couponApplied ? subtotal * 0.10 : (subtotal > 100 ? subtotal * 0.05 : 0);
+            const tax = (subtotal - discount) * 0.10;
+            const total = subtotal - discount + tax;
+            
+            updateSummary(subtotal, discount, tax, total);
+            renderSavedItems();
+        }
+
+        function updateSummary(subtotal, discount, tax, total) {
+            const subtotalEl = document.getElementById('subtotal');
+            const discountEl = document.getElementById('discount');
+            const taxEl = document.getElementById('tax');
+            const totalEl = document.getElementById('total');
+            
+            if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            if (discountEl) discountEl.textContent = `- $${discount.toFixed(2)}`;
+            if (taxEl) taxEl.textContent = `+ $${tax.toFixed(2)}`;
+            if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function renderSavedItems() {
+            const savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            const savedSection = document.getElementById('savedSection');
+            const savedContainer = document.getElementById('savedItemsContainer');
+            
+            if (savedItems.length === 0) {
+                if (savedSection) savedSection.style.display = 'none';
+                return;
+            }
+            
+            if (savedSection) savedSection.style.display = 'block';
+            
+            if (savedContainer) {
+                savedContainer.innerHTML = savedItems.map(item => `
+                    <div class="saved-card">
+                        <div class="card-img">
+                            <img src="${item.image || 'images/placeholder.jpg'}" 
+                                 alt="${item.name}" 
+                                 onerror="this.parentElement.innerHTML='<span style=font-size:50px>📦</span>';">
+                        </div>
+                        <p class="card-price">$${item.price.toFixed(2)}</p>
+                        <p class="card-name">${item.name}</p>
+                        <button class="btn-move-cart" onclick="moveToCart(${item.id})">🛒 Move to cart</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Override cart functions for cart page
+        function removeFromCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+            showToast('Item removed from cart', 'success');
+        }
+
+        function removeAllItems() {
+            localStorage.setItem('cart', JSON.stringify([]));
+            updateCartCount();
+            renderCart();
+            showToast('All items removed', 'success');
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity = Math.max(1, newQuantity);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                renderCart();
+            }
+        }
+
+        function saveForLater(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                const item = cart[itemIndex];
+                savedItems.push(item);
+                cart.splice(itemIndex, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('savedItems', JSON.stringify(savedItems));
+                updateCartCount();
+                renderCart();
+                showToast('Item saved for later', 'success');
+            }
+        }
+
+        function moveToCart(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let savedItems = JSON.parse(localStorage.getItem('savedItems')) || [];
+            
+            const itemIndex = savedItems.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                const item = savedItems[itemIndex];
+                cart.push(item);
+                savedItems.splice(itemIndex, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                localStorage.setItem('savedItems', JSON.stringify(savedItems));
+                updateCartCount();
+                renderCart();
+                showToast('Item moved to cart', 'success');
+            }
+        }
+
+        function applyCoupon() {
+            const couponInput = document.getElementById('couponInput');
+            const couponMessage = document.getElementById('couponMessage');
+            const couponCode = couponInput ? couponInput.value.trim().toUpperCase() : '';
+            
+            if (couponCode === 'SAVE10') {
+                couponApplied = true;
+                couponDiscount = 0.10;
+                if (couponMessage) {
+                    couponMessage.textContent = '✓ Coupon applied! 10% off';
+                    couponMessage.style.display = 'block';
+                    couponMessage.style.color = 'var(--green)';
+                }
+                renderCart();
+                showToast('Coupon applied! 10% discount', 'success');
+            } else if (couponCode === 'SAVE20') {
+                couponApplied = true;
+                couponDiscount = 0.20;
+                if (couponMessage) {
+                    couponMessage.textContent = '✓ Coupon applied! 20% off';
+                    couponMessage.style.display = 'block';
+                    couponMessage.style.color = 'var(--green)';
+                }
+                renderCart();
+                showToast('Coupon applied! 20% discount', 'success');
+            } else if (couponCode) {
+                couponApplied = false;
+                couponDiscount = 0;
+                if (couponMessage) {
+                    couponMessage.textContent = '✗ Invalid coupon code';
+                    couponMessage.style.display = 'block';
+                    couponMessage.style.color = 'var(--red)';
+                }
+                renderCart();
+                showToast('Invalid coupon code', 'error');
+            }
+        }
+
+        function proceedToCheckout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'error');
+                return;
+            }
+            window.location.href = 'checkout.html';
+        }
+
+        // Update global cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCountElements = document.querySelectorAll('.cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            cartCountElements.forEach(el => {
+                if (totalItems > 0) {
+                    el.textContent = totalItems;
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize cart page
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            renderCart();
+        });
+    </script>
+</body>
+</html>

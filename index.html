@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand - eCommerce</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ======== HEADER ======== -->
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+
+                <div class="header-search-wrapper">
+                    <div class="header-search">
+                        <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+                        <div class="search-category">
+                            <select id="searchCategory">
+                                <option value="all">All category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="accessories">Accessories</option>
+                            </select>
+                        </div>
+                        <button class="search-btn" onclick="performSearch()">Search</button>
+                    </div>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <div class="search-item" onclick="selectSearchItem('Mobile phones')">Mobile phones</div>
+                        <div class="search-item" onclick="selectSearchItem('Laptops & computers')">Laptops & computers
+                        </div>
+                        <div class="search-item" onclick="selectSearchItem('Smart watches')">Smart watches</div>
+                        <div class="search-item" onclick="selectSearchItem('Headphones')">Headphones</div>
+                        <div class="search-item" onclick="selectSearchItem('Cameras & photo')">Cameras & photo</div>
+                        <div class="search-item" onclick="selectSearchItem('Gaming accessories')">Gaming accessories
+                        </div>
+                    </div>
+                </div>
+
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>
+                        Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>
+                        Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>
+                        Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+
+            <nav class="header-nav">
+                <div class="header-nav-left">
+                    <div class="nav-menu-icon" onclick="toggleMobileMenu()">
+                        <span class="hamburger">☰</span>
+                        <a href="categories.html">All category</a>
+                    </div>
+                    <a href="product-listing.html?filter=hot-offers">Hot offers</a>
+                    <a href="product-listing.html?filter=gift-boxes">Gift boxes</a>
+                    <a href="product-listing.html?filter=projects">Projects</a>
+                    <a href="product-listing.html?filter=menu-item">Menu item</a>
+                    <a href="about.html">About</a>
+                    <a href="help.html" class="has-dropdown">Help ▾</a>
+                </div>
+                <div class="header-nav-right">
+                    <span class="nav-link">English, USD ▾</span>
+                    <span class="nav-link">Ship to 🇩🇪 ▾</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======== HERO SECTION ======== -->
+    <main>
+        <div class="container" style="padding-top: 20px;">
+            <div class="hero-section">
+                <div class="hero-sidebar">
+                    <a href="product-listing.html?category=automobiles" class="active">Automobiles</a>
+                    <a href="product-listing.html?category=clothing">Clothes and wear</a>
+                    <a href="product-listing.html?category=home-interiors">Home interiors</a>
+                    <a href="product-listing.html?category=electronics">Computer and tech</a>
+                    <a href="product-listing.html?category=tools">Tools, equipments</a>
+                    <a href="product-listing.html?category=sports">Sports and outdoor</a>
+                    <a href="product-listing.html?category=pets">Animal and pets</a>
+                    <a href="product-listing.html?category=machinery">Machinery tools</a>
+                    <a href="product-listing.html?category=more">More category</a>
+                </div>
+
+                <div class="hero-banner">
+                    <div class="hero-banner-content">
+                        <p>Latest trending</p>
+                        <h2>Electronic items</h2>
+                        <a href="product-listing.html?category=electronics" class="btn-learn">Learn more</a>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-user-box">
+                        <p>Hi, user<br>let's get started</p>
+                        <a href="register.html" class="btn-join">Join now</a>
+                        <a href="login.html" class="btn-login">Log in</a>
+                    </div>
+                    <div class="hero-promo-box">
+                        Get US $10 off with a new supplier
+                    </div>
+                    <div class="hero-promo-box blue">
+                        Send quotes with supplier preferences
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======== DEALS AND OFFERS ======== -->
+            <div class="deals-section">
+                <div class="deals-info">
+                    <h3>Deals and offers</h3>
+                    <p>Hygiene equipments</p>
+                    <div class="deals-timer">
+                        <div class="timer-box">
+                            <span class="number" id="timer-days">04</span>
+                            <span class="label">Days</span>
+                        </div>
+                        <div class="timer-box">
+                            <span class="number" id="timer-hours">13</span>
+                            <span class="label">Hour</span>
+                        </div>
+                        <div class="timer-box">
+                            <span class="number" id="timer-mins">34</span>
+                            <span class="label">Min</span>
+                        </div>
+                        <div class="timer-box">
+                            <span class="number" id="timer-secs">56</span>
+                            <span class="label">Sec</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="deals-products">
+                    <a href="product-detail.html?id=1" class="deal-product-card">
+                        <div class="product-img">
+                            <img src="images/smartwatch.png" alt="Smart watches" onerror="this.parentElement.textContent='⌚';">
+                        </div>
+                        <p class="product-name">Smart watches</p>
+                        <span class="discount-badge">-25%</span>
+                    </a>
+                    <a href="product-detail.html?id=2" class="deal-product-card">
+                        <div class="product-img">
+                            <img src="images/laptop.png" alt="Laptops" onerror="this.parentElement.textContent='💻';">
+                        </div>
+                        <p class="product-name">Laptops</p>
+                        <span class="discount-badge">-15%</span>
+                    </a>
+                    <a href="product-detail.html?id=3" class="deal-product-card">
+                        <div class="product-img">
+                            <img src="images/camera.png" alt="GoPro cameras" onerror="this.parentElement.textContent='📷';">
+                        </div>
+                        <p class="product-name">GoPro cameras</p>
+                        <span class="discount-badge">-40%</span>
+                    </a>
+                    <a href="product-detail.html?id=4" class="deal-product-card">
+                        <div class="product-img">
+                            <img src="images/headphones.png" alt="Headphones" onerror="this.parentElement.textContent='🎧';">
+                        </div>
+                        <p class="product-name">Headphones</p>
+                        <span class="discount-badge">-25%</span>
+                    </a>
+                    <a href="product-detail.html?id=5" class="deal-product-card">
+                        <div class="product-img">
+                            <img src="images/canon-camera.png" alt="Canon cameras" onerror="this.parentElement.textContent='📱';">
+                        </div>
+                        <p class="product-name">Canon cameras</p>
+                        <span class="discount-badge">-25%</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ======== HOME AND OUTDOOR CATEGORY ======== -->
+            <div class="category-section">
+                <div class="category-banner outdoor"
+                    style="background-image: url('images/hero-outdoor.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+                    <h3>Home and outdoor</h3>
+                    <a href="product-listing.html?category=home-outdoor" class="btn-source">Source now</a>
+                </div>
+                <div class="category-grid">
+                    <a href="product-listing.html?category=chairs" class="category-item">
+                        <span class="item-name">Soft chairs</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/chair.png" alt="Soft chairs" onerror="this.parentElement.textContent='🪑';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=sofa" class="category-item">
+                        <span class="item-name">Sofa & chair</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/sofa.png" alt="Sofa" onerror="this.parentElement.textContent='🛋️';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=kitchen" class="category-item">
+                        <span class="item-name">Kitchen dishes</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/dishes.png" alt="Kitchen dishes" onerror="this.parentElement.textContent='🍽️';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=watches" class="category-item">
+                        <span class="item-name">Smart watches</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/smartwatch2.png" alt="Smart watches"
+                                onerror="this.parentElement.textContent='⌚';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=mixer" class="category-item">
+                        <span class="item-name">Kitchen mixer</span>
+                        <span class="item-price">From USD 100</span>
+                        <div class="item-img">
+                            <img src="images/mixer.png" alt="Kitchen mixer" onerror="this.parentElement.textContent='🥄';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=blenders" class="category-item">
+                        <span class="item-name">Blenders</span>
+                        <span class="item-price">From USD 39</span>
+                        <div class="item-img">
+                            <img src="images/blender.png" alt="Blenders" onerror="this.parentElement.textContent='🫗';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=appliances" class="category-item">
+                        <span class="item-name">Home appliance</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/appliance.png" alt="Home appliance"
+                                onerror="this.parentElement.textContent='🏠';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=coffee" class="category-item">
+                        <span class="item-name">Coffee maker</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/coffee-maker.png" alt="Coffee maker"
+                                onerror="this.parentElement.textContent='☕';">
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ======== CONSUMER ELECTRONICS CATEGORY ======== -->
+            <div class="category-section">
+                <div class="category-banner electronics"
+                    style="background-image: url('images/hero-consumer.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+                    <h3>Consumer electronics and gadgets</h3>
+                    <a href="product-listing.html?category=electronics" class="btn-source">Source now</a>
+                </div>
+                <div class="category-grid">
+                    <a href="product-listing.html?category=smartwatches" class="category-item">
+                        <span class="item-name">Smart watches</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/smartwatch.png" alt="Smart watches" onerror="this.parentElement.textContent='⌚';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=cameras" class="category-item">
+                        <span class="item-name">Cameras</span>
+                        <span class="item-price">From USD 89</span>
+                        <div class="item-img">
+                            <img src="images/camera.png" alt="Cameras" onerror="this.parentElement.textContent='📷';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=headphones" class="category-item">
+                        <span class="item-name">Headphones</span>
+                        <span class="item-price">From USD 10</span>
+                        <div class="item-img">
+                            <img src="images/headphones.png" alt="Headphones" onerror="this.parentElement.textContent='🎧';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=gaming" class="category-item">
+                        <span class="item-name">Smart Watches</span>
+                        <span class="item-price">From USD 90</span>
+                        <div class="item-img">
+                            <img src="images/smartwatch2.png" alt="Gaming set" onerror="this.parentElement.textContent='🎮';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=laptops" class="category-item">
+                        <span class="item-name">Gaming set</span>
+                        <span class="item-price">From USD 35</span>
+                        <div class="item-img">
+                            <img src="images/headphones.png" alt="Laptops" onerror="this.parentElement.textContent='💻';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=smartphones" class="category-item">
+                        <span class="item-name">Laptops & PC</span>
+                        <span class="item-price">From USD 340</span>
+                        <div class="item-img">
+                            <img src="images/laptop.png" alt="Smartphones" onerror="this.parentElement.textContent='📱';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=kettle" class="category-item">
+                        <span class="item-name">Smart Phones</span>
+                        <span class="item-price">From USD 19</span>
+                        <div class="item-img">
+                            <img src="images/phone2.png" alt="Electric kettle" onerror="this.parentElement.textContent='🫖';">
+                        </div>
+                    </a>
+                    <a href="product-listing.html?category=tablets" class="category-item">
+                        <span class="item-name">Electric Kettle</span>
+                        <span class="item-price">From USD 240</span>
+                        <div class="item-img">
+                            <img src="images/kettle.png" alt="Tablets" onerror="this.parentElement.textContent='📱';">
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ======== SUPPLIER REQUEST SECTION ======== -->
+            <div class="supplier-section"
+                style="background-image: url('images/bckg.png'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+                <div class="supplier-left">
+                    <h3>An easy way to send requests to all suppliers</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+                </div>
+                <div class="supplier-form" id="supplierForm">
+                    <h4>Send quote to suppliers</h4>
+                    <input type="text" id="itemNeeded" placeholder="What item you need?">
+                    <textarea id="itemDetails" placeholder="Type more details"></textarea>
+                    <div class="form-row">
+                        <input type="number" id="quantity" placeholder="Quantity">
+                        <select id="unit">
+                            <option value="pcs">Pcs</option>
+                            <option value="kg">Kg</option>
+                            <option value="set">Set</option>
+                        </select>
+                    </div>
+                    <button class="btn-inquiry" onclick="sendSupplierInquiry()">Send inquiry</button>
+                </div>
+            </div>
+
+            <!-- ======== RECOMMENDED ITEMS ======== -->
+            <div class="recommended-section">
+                <h3>Recommended items</h3>
+                <div class="recommended-grid">
+                    <a href="product-detail.html?id=101" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/tshirt-men.png" alt="T-shirts with multiple colors"
+                                onerror="this.parentElement.textContent='👕';">
+                        </div>
+                        <p class="card-price">$10.30</p>
+                        <p class="card-name">T-shirts with multiple colors, for men</p>
+                    </a>
+                    <a href="product-detail.html?id=102" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/jeans-short.png" alt="Jeans shorts"
+                                onerror="this.parentElement.textContent='👖';">
+                        </div>
+                        <p class="card-price">$10.30</p>
+                        <p class="card-name">Jeans shorts for men blue color</p>
+                    </a>
+                    <a href="product-detail.html?id=103" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/winter-coat.png" alt="Brown winter coat"
+                                onerror="this.parentElement.textContent='🧥';">
+                        </div>
+                        <p class="card-price">$12.50</p>
+                        <p class="card-name">Brown winter coat medium size</p>
+                    </a>
+                    <a href="product-detail.html?id=104" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/jeans-bag.png" alt="Jeans bag" onerror="this.parentElement.textContent='👜';">
+                        </div>
+                        <p class="card-price">$34.00</p>
+                        <p class="card-name">Jeans bag for travel for men</p>
+                    </a>
+                    <a href="product-detail.html?id=105" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/wallet.png" alt="Leather wallet" onerror="this.parentElement.textContent='👛';">
+                        </div>
+                        <p class="card-price">$99.00</p>
+                        <p class="card-name">Leather wallet</p>
+                    </a>
+                    <a href="product-detail.html?id=106" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/canon-camera.png" alt="Canon camera"
+                                onerror="this.parentElement.textContent='📷';">
+                        </div>
+                        <p class="card-price">$9.99</p>
+                        <p class="card-name">Canon camera black, 100x zoom</p>
+                    </a>
+                    <a href="product-detail.html?id=107" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/headset.png" alt="Headset for gaming"
+                                onerror="this.parentElement.textContent='🎧';">
+                        </div>
+                        <p class="card-price">$8.99</p>
+                        <p class="card-name">Headset for gaming with mic</p>
+                    </a>
+                    <a href="product-detail.html?id=108" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/smartwatch.png" alt="Smartwatch silver"
+                                onerror="this.parentElement.textContent='⌚';">
+                        </div>
+                        <p class="card-price">$10.30</p>
+                        <p class="card-name">Smartwatch silver color modern</p>
+                    </a>
+                    <a href="product-detail.html?id=109" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/wallet.png" alt="Blue wallet" onerror="this.parentElement.textContent='💼';">
+                        </div>
+                        <p class="card-price">$10.30</p>
+                        <p class="card-name">Blue wallet for men leather metarfial</p>
+                    </a>
+                    <a href="product-detail.html?id=110" class="recommended-card">
+                        <div class="card-img">
+                            <img src="images/jeans-bag.png" alt="Travel bag" onerror="this.parentElement.textContent='🎒';">
+                        </div>
+                        <p class="card-price">$80.95</p>
+                        <p class="card-name">Jeans bag for travel for men</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ======== OUR EXTRA SERVICES ======== -->
+            <div class="services-section">
+                <h3>Our extra services</h3>
+                <div class="services-grid">
+                    <div class="service-card" style="background: linear-gradient(135deg, #D1E7FF, #A3C8FF);">
+                        <img src="images/source.png" alt="Source from Industry Hubs">
+                        <div class="service-overlay">
+                            <span class="service-text">Source from Industry Hubs</span>
+                        </div>
+                        <div class="service-icon">🔍</div>
+                    </div>
+                    <div class="service-card" style="background: linear-gradient(135deg, #FFE0E0, #FFB3B3);">
+                        <img src="images/customize.png" alt="Customize Your Products">
+                        <div class="service-overlay">
+                            <span class="service-text">Customize Your Products</span>
+                        </div>
+                        <div class="service-icon">📦</div>
+                    </div>
+                    <div class="service-card" style="background: linear-gradient(135deg, #FFE8CC, #FFD699);">
+                        <img src="images/shipping.png" alt="Fast, reliable shipping">
+                        <div class="service-overlay">
+                            <span class="service-text">Fast, reliable shipping by ocean or air</span>
+                        </div>
+                        <div class="service-icon">▶</div>
+                    </div>
+                    <div class="service-card" style="background: linear-gradient(135deg, #CCE5FF, #99CCFF);">
+                        <img src="images/monitoring.png" alt="Product monitoring and inspection">
+                        <div class="service-overlay">
+                            <span class="service-text">Product monitoring and inspection</span>
+                        </div>
+                        <div class="service-icon">🎯</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======== SUPPLIERS BY REGION ======== -->
+            <div class="region-section">
+                <h3>Suppliers by region</h3>
+                <div class="region-grid">
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/ae.png" alt="Arabic Emirates" onerror="this.parentElement.textContent='🇦🇪';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Arabic Emirates</span>
+                            <span class="site">shopname.ae</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/au.png" alt="Australia" onerror="this.parentElement.textContent='🇦🇺';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Australia</span>
+                            <span class="site">shopname.ae</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/us.png" alt="United States" onerror="this.parentElement.textContent='🇺🇸';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">United States</span>
+                            <span class="site">shopname.ae</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/ru.png" alt="Russia" onerror="this.parentElement.textContent='🇷🇺';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Russia</span>
+                            <span class="site">shopname.ru</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/it.png" alt="Italy" onerror="this.parentElement.textContent='🇮🇹';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Italy</span>
+                            <span class="site">shopname.it</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/dk.png" alt="Denmark" onerror="this.parentElement.textContent='🇩🇰';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Denmark</span>
+                            <span class="site">denmark.com.dk</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/fr.png" alt="France" onerror="this.parentElement.textContent='🇫🇷';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">France</span>
+                            <span class="site">shopname.com.fr</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/ae.png" alt="Arabic Emirates" onerror="this.parentElement.textContent='🇦🇪';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Arabic Emirates</span>
+                            <span class="site">shopname.ae</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/cn.png" alt="China" onerror="this.parentElement.textContent='🇨🇳';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">China</span>
+                            <span class="site">shopname.ae</span>
+                        </div>
+                    </div>
+                    <div class="region-item">
+                        <span class="flag">
+                            <img src="images/gb.png" alt="Great Britain" onerror="this.parentElement.textContent='🇬🇧';">
+                        </span>
+                        <div class="region-info">
+                            <span class="country">Great Britain</span>
+                            <span class="site">shopname.co.uk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======== NEWSLETTER ======== -->
+        <div class="newsletter-section">
+            <div class="container">
+                <h3>Subscribe on our newsletter</h3>
+                <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+                <div class="newsletter-form">
+                    <input type="email" id="newsletterEmail" placeholder="Email">
+                    <button class="btn-subscribe" onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">
+                            <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                        </span>
+                        Brand
+                    </div>
+                    <p>Best information about the company gies here but now lorem ipsum is</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <img src="images/facebook.png" alt="Facebook">
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <img src="images/twitter.png" alt="Twitter">
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <img src="images/linkedin.png" alt="LinkedIn">
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <img src="images/instagram.jpg" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <img src="images/youtube.png" alt="YouTube">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="stores.html">Find store</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Partnership</h4>
+                    <a href="partnership.html">About Us</a>
+                    <a href="partnership.html">Find store</a>
+                    <a href="partnership.html">Categories</a>
+                    <a href="partnership.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="refund.html">Money Refund</a>
+                    <a href="shipping.html">Shipping</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+                <div class="footer-column">
+                    <h4>For users</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                    <a href="settings.html">Settings</a>
+                    <a href="orders.html">My Orders</a>
+                </div>
+                <div class="footer-column footer-apps">
+                    <h4>Get app</h4>
+                    <a href="#" class="app-badge">
+                        <img src="images/appstore.png" alt="App Store">
+                    </a>
+                    <a href="#" class="app-badge">
+                        <img src="images/google.png" alt="Google Play">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

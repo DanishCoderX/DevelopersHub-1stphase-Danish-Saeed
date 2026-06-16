@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; padding: 30px 0;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                My Orders
+            </div>
+
+            <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">My Orders</h1>
+
+            <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px;">
+                <div style="display: flex; gap: 20px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 12px;">
+                    <a href="#" style="color: var(--primary-blue); font-weight: 600; border-bottom: 2px solid var(--primary-blue); padding-bottom: 12px; margin-bottom: -14px;">All Orders</a>
+                    <a href="#" style="color: var(--text-gray);">To Ship</a>
+                    <a href="#" style="color: var(--text-gray);">To Receive</a>
+                    <a href="#" style="color: var(--text-gray);">Completed</a>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <div style="border: 1px solid var(--border-color); border-radius: 6px; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                            <span style="font-size: 14px; color: var(--text-gray);">Order #ORD-2023-001</span>
+                            <span style="font-size: 14px; color: var(--green); font-weight: 500;">Delivered</span>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 30px;">👕</div>
+                            <div style="flex: 1;">
+                                <p style="font-weight: 500;">Mens Long Sleeve T-shirt</p>
+                                <p style="font-size: 14px; color: var(--text-gray);">Qty: 2 | Size: M</p>
+                                <p style="font-size: 14px; color: var(--text-gray);">$196.00</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px; display: flex; gap: 10px;">
+                            <button style="padding: 6px 16px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; font-size: 13px; cursor: pointer;">View Details</button>
+                            <button style="padding: 6px 16px; background: white; color: var(--primary-blue); border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; cursor: pointer;">Track Order</button>
+                        </div>
+                    </div>
+
+                    <div style="border: 1px solid var(--border-color); border-radius: 6px; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                            <span style="font-size: 14px; color: var(--text-gray);">Order #ORD-2023-002</span>
+                            <span style="font-size: 14px; color: var(--orange); font-weight: 500;">In Transit</span>
+                        </div>
+                        <div style="display: flex; gap: 16px;">
+                            <div style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 30px;">⌚</div>
+                            <div style="flex: 1;">
+                                <p style="font-weight: 500;">Smart Watch Series 5</p>
+                                <p style="font-size: 14px; color: var(--text-gray);">Qty: 1 | Color: Space Gray</p>
+                                <p style="font-size: 14px; color: var(--text-gray);">$299.00</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 12px; display: flex; gap: 10px;">
+                            <button style="padding: 6px 16px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; font-size: 13px; cursor: pointer;">View Details</button>
+                            <button style="padding: 6px 16px; background: white; color: var(--primary-blue); border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; cursor: pointer;">Track Order</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

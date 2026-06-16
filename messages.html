@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; padding: 30px 0;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                Messages
+            </div>
+
+            <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Messages</h1>
+
+            <div style="display: grid; grid-template-columns: 300px 1fr; gap: 20px; background: white; border-radius: 6px; border: 1px solid var(--border-color); overflow: hidden; min-height: 500px;">
+                <div style="border-right: 1px solid var(--border-color); padding: 16px;">
+                    <div style="position: relative; margin-bottom: 16px;">
+                        <input type="text" placeholder="Search messages..." style="width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; outline: none;">
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div style="padding: 12px; border-radius: 6px; background: #E5F1FF; cursor: pointer;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 32px;">🛍️</span>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 14px;">Supplier A</div>
+                                    <div style="font-size: 13px; color: var(--text-gray);">Thanks for your order!</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; border-radius: 6px; cursor: pointer; transition: background 0.2s;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 32px;">📦</span>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 14px;">Support Team</div>
+                                    <div style="font-size: 13px; color: var(--text-gray);">Your shipment has been...</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding: 12px; border-radius: 6px; cursor: pointer; transition: background 0.2s;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 32px;">🏪</span>
+                                <div>
+                                    <div style="font-weight: 500; font-size: 14px;">Supplier B</div>
+                                    <div style="font-size: 13px; color: var(--text-gray);">Quote for bulk order</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-gray);">
+                    <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+                    <h3 style="font-size: 18px; color: var(--text-dark);">Select a conversation</h3>
+                    <p style="font-size: 14px;">Choose a message from the list to start chatting</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Stores - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; padding: 40px 0;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                Find Stores
+            </div>
+
+            <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">Find Stores</h1>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 12px;">🛍️</div>
+                    <h3 style="font-size: 16px; font-weight: 600;">TechZone</h3>
+                    <p style="font-size: 14px; color: var(--text-gray);">Electronics & Gadgets</p>
+                    <p style="font-size: 13px; color: var(--text-gray);">⭐ 4.8 (2,340 reviews)</p>
+                    <a href="#" style="display: inline-block; margin-top: 12px; padding: 6px 16px; background: var(--primary-blue); color: white; border-radius: 6px; font-size: 14px;">Visit Store</a>
+                </div>
+
+                <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 12px;">👗</div>
+                    <h3 style="font-size: 16px; font-weight: 600;">FashionHub</h3>
+                    <p style="font-size: 14px; color: var(--text-gray);">Clothing & Accessories</p>
+                    <p style="font-size: 13px; color: var(--text-gray);">⭐ 4.6 (1,890 reviews)</p>
+                    <a href="#" style="display: inline-block; margin-top: 12px; padding: 6px 16px; background: var(--primary-blue); color: white; border-radius: 6px; font-size: 14px;">Visit Store</a>
+                </div>
+
+                <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px; text-align: center;">
+                    <div style="font-size: 48px; margin-bottom: 12px;">🏠</div>
+                    <h3 style="font-size: 16px; font-weight: 600;">HomeStyle</h3>
+                    <p style="font-size: 14px; color: var(--text-gray);">Home & Living</p>
+                    <p style="font-size: 13px; color: var(--text-gray);">⭐ 4.7 (1,560 reviews)</p>
+                    <a href="#" style="display: inline-block; margin-top: 12px; padding: 6px 16px; background: var(--primary-blue); color: white; border-radius: 6px; font-size: 14px;">Visit Store</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', updateCartCount);</script>
+</body>
+</html>

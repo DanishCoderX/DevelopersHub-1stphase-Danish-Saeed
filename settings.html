@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; padding: 30px 0;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                Settings
+            </div>
+
+            <div style="display: grid; grid-template-columns: 250px 1fr; gap: 30px;">
+                <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px;">
+                    <nav style="display: flex; flex-direction: column; gap: 8px;">
+                        <a href="#" style="color: var(--primary-blue); font-weight: 500;">General</a>
+                        <a href="#">Account</a>
+                        <a href="#">Notifications</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">Security</a>
+                        <a href="#">Payment Methods</a>
+                        <a href="#">Shipping Addresses</a>
+                    </nav>
+                </div>
+
+                <div style="background: white; border-radius: 6px; border: 1px solid var(--border-color); padding: 24px;">
+                    <h2 style="font-size: 22px; font-weight: 700; margin-bottom: 20px;">General Settings</h2>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Language</h3>
+                        <select style="padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; width: 100%; max-width: 300px;">
+                            <option>English (US)</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Currency</h3>
+                        <select style="padding: 8px 14px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; width: 100%; max-width: 300px;">
+                            <option>USD ($)</option>
+                            <option>EUR (€)</option>
+                            <option>GBP (£)</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Email Preferences</h3>
+                        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <input type="checkbox" checked> Receive promotional emails
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <input type="checkbox" checked> Order updates
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox"> Newsletter
+                        </label>
+                    </div>
+
+                    <button style="padding: 10px 24px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer;">
+                        Save Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>

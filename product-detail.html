@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-search-wrapper">
+                    <div class="header-search">
+                        <input type="text" id="searchInput" placeholder="Search products..." autocomplete="off">
+                        <div class="search-category">
+                            <select id="searchCategory">
+                                <option value="all">All category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                            </select>
+                        </div>
+                        <button class="search-btn" onclick="performSearch()">Search</button>
+                    </div>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <div class="search-item" onclick="selectSearchItem('Mobile phones')">Mobile phones</div>
+                        <div class="search-item" onclick="selectSearchItem('Laptops & computers')">Laptops & computers</div>
+                        <div class="search-item" onclick="selectSearchItem('Smart watches')">Smart watches</div>
+                        <div class="search-item" onclick="selectSearchItem('Headphones')">Headphones</div>
+                    </div>
+                </div>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <div class="header-nav-left">
+                    <div class="nav-menu-icon">
+                        <span class="hamburger">☰</span>
+                        <a href="categories.html">All category</a>
+                    </div>
+                    <a href="product-listing.html?filter=hot-offers">Hot offers</a>
+                    <a href="product-listing.html?filter=gift-boxes">Gift boxes</a>
+                    <a href="product-listing.html?filter=projects">Projects</a>
+                    <a href="product-listing.html?filter=menu-item">Menu item</a>
+                    <a href="about.html">About</a>
+                    <a href="help.html" class="has-dropdown">Help ▾</a>
+                </div>
+                <div class="header-nav-right">
+                    <span class="nav-link">English, USD ▾</span>
+                    <span class="nav-link">Ship to 🇩🇪 ▾</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding-top: 10px;">
+            <div class="breadcrumb" id="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                <a href="product-listing.html">Products</a> <span>›</span>
+                <span id="productBreadcrumb">Product Details</span>
+            </div>
+
+            <div class="product-detail-section" id="productDetailSection">
+                <div class="product-gallery">
+                    <div class="main-image" id="mainImage">
+                        <img id="mainProductImage" src="images/tshirt-men.png" alt="Product" onerror="this.parentElement.innerHTML='<span style=font-size:100px>📦</span>';">
+                    </div>
+                    <div class="thumbnails" id="thumbnails">
+                        <div class="thumb active" onclick="changeImage(this)" data-img="images/tshirt-men.png">
+                            <img src="images/tshirt-men.png" alt="View 1" onerror="this.parentElement.innerHTML='👕';">
+                        </div>
+                        <div class="thumb" onclick="changeImage(this)" data-img="images/tshirt-men.png">
+                            <img src="images/tshirt-men.png" alt="View 2" onerror="this.parentElement.innerHTML='👔';">
+                        </div>
+                        <div class="thumb" onclick="changeImage(this)" data-img="images/tshirt-men.png">
+                            <img src="images/tshirt-men.png" alt="View 3" onerror="this.parentElement.innerHTML='🧥';">
+                        </div>
+                        <div class="thumb" onclick="changeImage(this)" data-img="images/tshirt-men.png">
+                            <img src="images/tshirt-men.png" alt="View 4" onerror="this.parentElement.innerHTML='👖';">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-info" id="productInfo">
+                    <p class="in-stock">✓ In stock</p>
+                    <h1 id="productName">Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle</h1>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-num" id="productRating">9.3</span>
+                        <span class="dot">·</span>
+                        <span class="review-count">📋 32 reviews</span>
+                        <span class="dot">·</span>
+                        <span class="sold-count">🛒 154 sold</span>
+                    </div>
+
+                    <div class="price-tiers" id="priceTiers">
+                        <div class="price-tier">
+                            <span class="tier-price" id="productPrice">$98.00</span>
+                            <span class="tier-qty">50-100 pcs</span>
+                        </div>
+                        <div class="price-tier">
+                            <span class="tier-price" id="productPrice2">$90.00</span>
+                            <span class="tier-qty">100-700 pcs</span>
+                        </div>
+                        <div class="price-tier">
+                            <span class="tier-price" id="productPrice3">$78.00</span>
+                            <span class="tier-qty">700+ pcs</span>
+                        </div>
+                    </div>
+
+                    <div class="product-specs" id="productSpecs">
+                        <div class="spec-row">
+                            <span class="spec-label">Price:</span>
+                            <span class="spec-value">Negotiable</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Type:</span>
+                            <span class="spec-value" id="productType">Classic shoes</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Material:</span>
+                            <span class="spec-value" id="productMaterial">Plastic material</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Design:</span>
+                            <span class="spec-value" id="productDesign">Modern nice</span>
+                        </div>
+                    </div>
+
+                    <div class="size-selector">
+                        <label for="sizeSelect">Size:</label>
+                        <select id="sizeSelect">
+                            <option value="">Select size</option>
+                            <option value="xs">XS - Extra Small</option>
+                            <option value="s">S - Small</option>
+                            <option value="m" selected>M - Medium</option>
+                            <option value="l">L - Large</option>
+                            <option value="xl">XL - Extra Large</option>
+                            <option value="xxl">XXL</option>
+                        </select>
+                    </div>
+
+                    <div class="product-specs">
+                        <div class="spec-row">
+                            <span class="spec-label">Customization:</span>
+                            <span class="spec-value">Customized logo and design custom packages</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Protection:</span>
+                            <span class="spec-value">Refund Policy</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Warranty:</span>
+                            <span class="spec-value">2 years full warranty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="supplier-card">
+                    <div class="supplier-header">
+                        <div class="supplier-avatar">R</div>
+                        <div>
+                            <p class="supplier-name">Supplier</p>
+                            <p class="supplier-company">Guanjoi Trading LLC</p>
+                        </div>
+                    </div>
+                    <div class="supplier-details">
+                        <div class="supplier-detail-row">
+                            <span class="flag">🇩🇪</span> Germany, Berlin
+                        </div>
+                        <div class="supplier-detail-row">
+                            ☑ Verified Seller
+                        </div>
+                        <div class="supplier-detail-row">
+                            🌐 Worldwide shipping
+                        </div>
+                    </div>
+                    <button class="btn-send-inquiry btn-add-to-cart" onclick="addCurrentToCart()">
+                        Add to Cart
+                    </button>
+                    <button class="btn-seller-profile" onclick="window.location.href='seller-profile.html'">Seller's profile</button>
+                    <div class="save-for-later" onclick="toggleWishlist(parseInt(getProductId()))">
+                        ♡ Save for later
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-tabs-section">
+                <div class="product-tabs-main">
+                    <div class="tabs-nav">
+                        <span class="tab-link active" onclick="switchTab(this, 'description')">Description</span>
+                        <span class="tab-link" onclick="switchTab(this, 'reviews')">Reviews</span>
+                        <span class="tab-link" onclick="switchTab(this, 'shipping')">Shipping</span>
+                        <span class="tab-link" onclick="switchTab(this, 'seller')">About seller</span>
+                    </div>
+
+                    <div class="tab-content" id="tab-description">
+                        <p id="productDescription">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <table class="specs-table" id="specsTable">
+                            <tr>
+                                <td>Model</td>
+                                <td>#8786867</td>
+                            </tr>
+                            <tr>
+                                <td>Style</td>
+                                <td>Classic style</td>
+                            </tr>
+                            <tr>
+                                <td>Certificate</td>
+                                <td>ISO-898921212</td>
+                            </tr>
+                            <tr>
+                                <td>Size</td>
+                                <td>34mm x 450mm x 19mm</td>
+                            </tr>
+                            <tr>
+                                <td>Memory</td>
+                                <td>36GB RAM</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="tab-content" id="tab-reviews" style="display:none;">
+                        <h3>Customer Reviews</h3>
+                        <div style="padding: 20px 0;">
+                            <div style="margin-bottom: 20px;">
+                                <span class="stars">★★★★★</span>
+                                <strong>John Doe</strong>
+                                <p style="margin-top: 5px;">Great product! Very comfortable and fits perfectly.</p>
+                            </div>
+                            <div style="margin-bottom: 20px;">
+                                <span class="stars">★★★★☆</span>
+                                <strong>Jane Smith</strong>
+                                <p style="margin-top: 5px;">Good quality, but shipping took longer than expected.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-shipping" style="display:none;">
+                        <h3>Shipping Information</h3>
+                        <p style="margin-top: 10px;">Free shipping on orders over $100</p>
+                        <p>Estimated delivery: 5-7 business days</p>
+                        <p>International shipping available</p>
+                    </div>
+
+                    <div class="tab-content" id="tab-seller" style="display:none;">
+                        <h3>About Seller</h3>
+                        <p style="margin-top: 10px;">Guanjoi Trading LLC</p>
+                        <p>Verified seller with 5+ years of experience</p>
+                        <p>Located in Berlin, Germany</p>
+                        <p>98% positive feedback</p>
+                    </div>
+                </div>
+
+                <div class="you-may-like">
+                    <h4>You may like</h4>
+                    <div class="may-like-item" onclick="window.location.href='product-detail.html?id=102'">
+                        <div class="item-img">
+                            <img src="images/jeans-short.png" alt="Men Blazers" onerror="this.parentElement.innerHTML='🧥';">
+                        </div>
+                        <div>
+                            <p class="item-name">Men Blazers Sets Elegant Formal</p>
+                            <p class="item-price">$7.00 - $99.50</p>
+                        </div>
+                    </div>
+                    <div class="may-like-item" onclick="window.location.href='product-detail.html?id=103'">
+                        <div class="item-img">
+                            <img src="images/winter-coat.png" alt="Polo Shirt" onerror="this.parentElement.innerHTML='👕';">
+                        </div>
+                        <div>
+                            <p class="item-name">Men Shirt Sleeve Polo Contrast</p>
+                            <p class="item-price">$7.00 - $99.50</p>
+                        </div>
+                    </div>
+                    <div class="may-like-item" onclick="window.location.href='product-detail.html?id=104'">
+                        <div class="item-img">
+                            <img src="images/jeans-bag.png" alt="Apple Watch" onerror="this.parentElement.innerHTML='⌚';">
+                        </div>
+                        <div>
+                            <p class="item-name">Apple Watch Series Space Gray</p>
+                            <p class="item-price">$7.00 - $99.50</p>
+                        </div>
+                    </div>
+                    <div class="may-like-item" onclick="window.location.href='product-detail.html?id=105'">
+                        <div class="item-img">
+                            <img src="images/wallet.png" alt="Basketball Socks" onerror="this.parentElement.innerHTML='🧦';">
+                        </div>
+                        <div>
+                            <p class="item-name">Basketball Crew Socks Long Stuff</p>
+                            <p class="item-price">$7.00 - $99.50</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-section">
+                <h3>Related products</h3>
+                <div class="related-grid" id="relatedGrid">
+                    <!-- Related products will be dynamically inserted -->
+                </div>
+            </div>
+
+            <div class="discount-banner">
+                <div>
+                    <h3>Super discount on more than 100 USD</h3>
+                    <p>Have you ever finally just write dummy info</p>
+                </div>
+                <button class="btn-shop-now" onclick="window.location.href='product-listing.html?filter=discount'">Shop now</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="logo-icon">
+                            <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                        </span>
+                        Brand
+                    </div>
+                    <p>Best information about the company gies here but now lorem ipsum is</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <img src="images/facebook.png" alt="Facebook">
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <img src="images/twitter.png" alt="Twitter">
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <img src="images/linkedin.png" alt="LinkedIn">
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <img src="images/instagram.jpg" alt="Instagram">
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <img src="images/youtube.png" alt="YouTube">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>About</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="stores.html">Find store</a>
+                    <a href="categories.html">Categories</a>
+                    <a href="blog.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Partnership</h4>
+                    <a href="partnership.html">About Us</a>
+                    <a href="partnership.html">Find store</a>
+                    <a href="partnership.html">Categories</a>
+                    <a href="partnership.html">Blogs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Information</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="refund.html">Money Refund</a>
+                    <a href="shipping.html">Shipping</a>
+                    <a href="contact.html">Contact us</a>
+                </div>
+                <div class="footer-column">
+                    <h4>For users</h4>
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                    <a href="settings.html">Settings</a>
+                    <a href="orders.html">My Orders</a>
+                </div>
+                <div class="footer-column footer-apps">
+                    <h4>Get app</h4>
+                    <a href="#" class="app-badge">
+                        <img src="images/google.png" alt="Google Play">
+                    </a>
+                    <a href="#" class="app-badge">
+                        <img src="images/appstore.png" alt="App Store">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // ========================================
+        // PRODUCT DATABASE
+        // ========================================
+        
+        const productDatabase = {
+            1: {
+                id: 1,
+                name: 'Smart watches - Premium Edition',
+                price: '$99.50',
+                price2: '$89.00',
+                price3: '$79.00',
+                image: 'images/smartwatch.png',
+                type: 'Smart watches',
+                material: 'Stainless steel',
+                design: 'Modern sleek',
+                rating: '9.5',
+                description: 'Premium smartwatch with advanced health tracking, GPS, and 7-day battery life. Perfect for fitness enthusiasts and everyday wear. Features include heart rate monitoring, sleep tracking, and notification support.',
+                specs: { Model: '#SW-2024', Style: 'Modern', Certificate: 'CE-ROHS', Size: '44mm', Memory: '4GB' },
+                breadcrumb: 'Smart watches › Premium Edition'
+            },
+            2: {
+                id: 2,
+                name: 'Laptops - Ultrabook Pro 15"',
+                price: '$999.00',
+                price2: '$899.00',
+                price3: '$799.00',
+                image: 'images/laptop.png',
+                type: 'Laptops',
+                material: 'Aluminum alloy',
+                design: 'Ultra-slim',
+                rating: '9.1',
+                description: 'Ultrabook Pro features the latest Intel Core i7 processor, 16GB RAM, 512GB SSD, and a stunning 4K display. Perfect for professionals and content creators.',
+                specs: { Model: '#UB-2024', Style: 'Ultra-slim', Certificate: 'ISO-9001', Size: '15.6"', Memory: '16GB' },
+                breadcrumb: 'Laptops › Ultrabook Pro'
+            },
+            3: {
+                id: 3,
+                name: 'GoPro cameras - Action Pro 4K',
+                price: '$449.50',
+                price2: '$399.00',
+                price3: '$349.00',
+                image: 'images/camera.png',
+                type: 'Cameras',
+                material: 'Plastic body',
+                design: 'Compact rugged',
+                rating: '8.2',
+                description: 'Professional action camera with 4K video recording, waterproof up to 40m, and ultra-wide angle lens. Perfect for adventure and sports photography.',
+                specs: { Model: '#GP-2024', Style: 'Action camera', Certificate: 'IP68', Size: '60x45x30mm', Memory: 'MicroSD' },
+                breadcrumb: 'Cameras › GoPro Action Pro'
+            },
+            4: {
+                id: 4,
+                name: 'Headphones - Studio Pro Wireless',
+                price: '$159.00',
+                price2: '$139.00',
+                price3: '$119.00',
+                image: 'images/headphones.png',
+                type: 'Headphones',
+                material: 'Leather padding',
+                design: 'Over-ear studio',
+                rating: '9.0',
+                description: 'Premium wireless headphones with active noise cancellation, 30-hour battery life, and studio-quality sound. Compatible with all devices.',
+                specs: { Model: '#HP-2024', Style: 'Over-ear', Certificate: 'Bluetooth 5.0', Size: 'Adjustable', Memory: 'N/A' },
+                breadcrumb: 'Headphones › Studio Pro'
+            },
+            5: {
+                id: 5,
+                name: 'Canon cameras - DSLR EOS 2000D',
+                price: '$98.00',
+                price2: '$88.00',
+                price3: '$78.00',
+                image: 'images/phone.png',
+                type: 'Cameras',
+                material: 'Magnesium alloy',
+                design: 'Professional DSLR',
+                rating: '7.5',
+                description: 'Entry-level DSLR camera with 24.1MP sensor, Full HD video recording, and built-in Wi-Fi. Perfect for beginners and enthusiasts.',
+                specs: { Model: '#EOS-2024', Style: 'DSLR', Certificate: 'ISO-9001', Size: '129x101x78mm', Memory: 'SD Card' },
+                breadcrumb: 'Cameras › Canon EOS 2000D'
+            },
+            101: {
+                id: 101,
+                name: 'T-shirts with multiple colors, for men',
+                price: '$10.30',
+                price2: '$8.50',
+                price3: '$7.00',
+                image: 'images/tshirt-men.png',
+                type: 'Men\'s wear',
+                material: 'Cotton blend',
+                design: 'Classic fit',
+                rating: '8.8',
+                description: 'High-quality cotton t-shirts available in multiple colors. Perfect for casual wear. Breathable fabric with reinforced stitching for durability.',
+                specs: { Model: '#TS-2024', Style: 'Classic fit', Certificate: 'OEKO-TEX', Size: 'S-XXL', Memory: 'N/A' },
+                breadcrumb: 'Clothing › T-shirts › Men'
+            },
+            102: {
+                id: 102,
+                name: 'Jeans shorts for men blue color',
+                price: '$10.30',
+                price2: '$8.00',
+                price3: '$6.50',
+                image: 'images/jeans-short.png',
+                type: 'Men\'s wear',
+                material: 'Denim',
+                design: 'Casual',
+                rating: '8.5',
+                description: 'Classic blue denim shorts with comfortable fit. Perfect for summer. Made from premium quality denim with reinforced stitching.',
+                specs: { Model: '#JS-2024', Style: 'Casual', Certificate: 'OEKO-TEX', Size: '28-42', Memory: 'N/A' },
+                breadcrumb: 'Clothing › Jeans shorts › Men'
+            },
+            103: {
+                id: 103,
+                name: 'Brown winter coat medium size',
+                price: '$12.50',
+                price2: '$10.00',
+                price3: '$8.50',
+                image: 'images/winter-coat.png',
+                type: 'Men\'s wear',
+                material: 'Wool blend',
+                design: 'Winter coat',
+                rating: '9.0',
+                description: 'Premium wool blend winter coat with inner lining for extra warmth. Classic brown color with elegant design. Perfect for formal and casual occasions.',
+                specs: { Model: '#WC-2024', Style: 'Formal', Certificate: 'ISO-9001', Size: 'M', Memory: 'N/A' },
+                breadcrumb: 'Clothing › Winter coat › Men'
+            },
+            104: {
+                id: 104,
+                name: 'Jeans bag for travel for men',
+                price: '$34.00',
+                price2: '$30.00',
+                price3: '$26.00',
+                image: 'images/jeans-bag.png',
+                type: 'Accessories',
+                material: 'Denim',
+                design: 'Travel bag',
+                rating: '8.2',
+                description: 'Stylish denim travel bag with multiple compartments. Perfect for weekend getaways. Durable material with water-resistant coating.',
+                specs: { Model: '#JB-2024', Style: 'Travel', Certificate: 'ISO-9001', Size: '45x30x20cm', Memory: 'N/A' },
+                breadcrumb: 'Accessories › Travel bag › Jeans'
+            },
+            105: {
+                id: 105,
+                name: 'Leather wallet',
+                price: '$99.00',
+                price2: '$89.00',
+                price3: '$79.00',
+                image: 'images/wallet.png',
+                type: 'Accessories',
+                material: 'Leather',
+                design: 'Classic',
+                rating: '9.2',
+                description: 'Premium genuine leather wallet with RFID protection. Multiple card slots and coin compartment. Elegant design suitable for all occasions.',
+                specs: { Model: '#LW-2024', Style: 'Classic', Certificate: 'ISO-9001', Size: '12x9cm', Memory: 'N/A' },
+                breadcrumb: 'Accessories › Leather wallet'
+            }
+        };
+
+        // ========================================
+        // GET PRODUCT ID FROM URL
+        // ========================================
+        
+        function getProductId() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            return id || '1';
+        }
+
+        // ========================================
+        // LOAD PRODUCT DATA
+        // ========================================
+        
+        function loadProduct() {
+            const productId = getProductId();
+            const product = productDatabase[productId];
+            
+            if (!product) {
+                showToast('Product not found', 'error');
+                return;
+            }
+
+            // Update product name
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productBreadcrumb').textContent = product.breadcrumb || product.name;
+            
+            // Update images
+            const mainImage = document.getElementById('mainProductImage');
+            if (mainImage) {
+                mainImage.src = product.image;
+                mainImage.alt = product.name;
+                mainImage.onerror = function() {
+                    this.parentElement.innerHTML = '<span style="font-size:100px">📦</span>';
+                };
+            }
+
+            // Update thumbnails
+            const thumbnails = document.getElementById('thumbnails');
+            if (thumbnails) {
+                const thumbs = thumbnails.querySelectorAll('.thumb');
+                if (thumbs.length > 0) {
+                    const firstThumb = thumbs[0];
+                    const thumbImg = firstThumb.querySelector('img');
+                    if (thumbImg) {
+                        thumbImg.src = product.image;
+                        thumbImg.alt = product.name;
+                    }
+                    // Make first thumb active, others inactive
+                    thumbs.forEach((t, index) => {
+                        t.classList.remove('active');
+                        if (index === 0) t.classList.add('active');
+                        const img = t.querySelector('img');
+                        if (img && index === 0) {
+                            img.src = product.image;
+                            img.alt = product.name;
+                        } else if (img) {
+                            img.src = product.image;
+                            img.alt = product.name + ' view ' + (index + 1);
+                        }
+                        t.dataset.img = product.image;
+                    });
+                }
+            }
+
+            // Update price
+            document.getElementById('productPrice').textContent = product.price;
+            document.getElementById('productPrice2').textContent = product.price2 || product.price;
+            document.getElementById('productPrice3').textContent = product.price3 || product.price;
+
+            // Update specs
+            document.getElementById('productType').textContent = product.type || 'Standard';
+            document.getElementById('productMaterial').textContent = product.material || 'Standard material';
+            document.getElementById('productDesign').textContent = product.design || 'Modern design';
+            document.getElementById('productRating').textContent = product.rating || '8.0';
+
+            // Update description
+            document.getElementById('productDescription').textContent = product.description || 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+
+            // Update specs table
+            const specsTable = document.getElementById('specsTable');
+            if (specsTable && product.specs) {
+                const rows = specsTable.querySelectorAll('tr');
+                const specKeys = Object.keys(product.specs);
+                rows.forEach((row, index) => {
+                    if (index < specKeys.length) {
+                        const key = specKeys[index];
+                        const cells = row.querySelectorAll('td');
+                        if (cells.length >= 2) {
+                            cells[0].textContent = key;
+                            cells[1].textContent = product.specs[key];
+                        }
+                    }
+                });
+            }
+
+            // Update add to cart button
+            const addToCartBtn = document.querySelector('.btn-add-to-cart');
+            if (addToCartBtn) {
+                addToCartBtn.onclick = function() {
+                    addCurrentToCart();
+                };
+            }
+
+            // Update save for later
+            const saveLater = document.querySelector('.save-for-later');
+            if (saveLater) {
+                saveLater.onclick = function() {
+                    toggleWishlist(parseInt(productId));
+                };
+            }
+
+            // Load related products
+            loadRelatedProducts(productId);
+        }
+
+        // ========================================
+        // LOAD RELATED PRODUCTS
+        // ========================================
+        
+        function loadRelatedProducts(currentId) {
+            const relatedGrid = document.getElementById('relatedGrid');
+            if (!relatedGrid) return;
+
+            // Get related products (excluding current)
+            const related = Object.values(productDatabase)
+                .filter(p => p.id != currentId)
+                .slice(0, 6);
+
+            relatedGrid.innerHTML = related.map(p => `
+                <div class="related-card" onclick="window.location.href='product-detail.html?id=${p.id}'">
+                    <div class="card-img">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.parentElement.innerHTML='📦';">
+                    </div>
+                    <p class="card-name">${p.name}</p>
+                    <p class="card-price">${p.price}</p>
+                </div>
+            `).join('');
+        }
+
+        // ========================================
+        // ADD CURRENT PRODUCT TO CART
+        // ========================================
+        
+        function addCurrentToCart() {
+            const productId = getProductId();
+            const product = productDatabase[productId];
+            
+            if (!product) {
+                showToast('Product not found', 'error');
+                return;
+            }
+
+            const sizeSelect = document.getElementById('sizeSelect');
+            const size = sizeSelect ? sizeSelect.value : 'M';
+
+            addToCart({
+                id: parseInt(productId),
+                name: product.name,
+                price: parseFloat(product.price.replace('$', '').replace(',', '')),
+                image: product.image,
+                size: size || 'M',
+                seller: 'Guanjoi Trading LLC',
+                color: 'Default',
+                material: product.material || 'Standard'
+            });
+        }
+
+        // ========================================
+        // CHANGE IMAGE FUNCTION
+        // ========================================
+        
+        function changeImage(thumbElement) {
+            const mainImage = document.getElementById('mainProductImage');
+            if (!mainImage) return;
+            
+            const imgSrc = thumbElement.dataset.img || thumbElement.querySelector('img')?.src;
+            
+            if (imgSrc) {
+                mainImage.src = imgSrc;
+            }
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumb').forEach(t => {
+                t.classList.remove('active');
+            });
+            thumbElement.classList.add('active');
+        }
+
+        // ========================================
+        // INITIALIZE ON PAGE LOAD
+        // ========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProduct();
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

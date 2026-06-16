@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
+        <div style="background: white; border-radius: 8px; border: 1px solid var(--border-color); padding: 40px; max-width: 400px; width: 100%;">
+            <h1 style="font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 8px;">Welcome Back</h1>
+            <p style="text-align: center; color: var(--text-gray); margin-bottom: 24px;">Login to your account</p>
+            
+            <form onsubmit="event.preventDefault(); window.location.href='index.html';">
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 4px; color: var(--text-gray);">Email</label>
+                    <input type="email" placeholder="Enter your email" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; outline: none;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 4px; color: var(--text-gray);">Password</label>
+                    <input type="password" placeholder="Enter your password" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; outline: none;">
+                </div>
+                <button type="submit" style="width: 100%; padding: 12px; background: var(--primary-blue); color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s;">
+                    Login
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 16px;">
+                <a href="#" style="color: var(--primary-blue); font-size: 14px;">Forgot password?</a>
+            </div>
+            
+            <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+            
+            <div style="text-align: center;">
+                <p style="font-size: 14px; color: var(--text-gray);">Don't have an account? <a href="register.html" style="color: var(--primary-blue); font-weight: 500;">Register</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

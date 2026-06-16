@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Brand</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-simple">
+                <a href="index.html" class="header-logo">
+                    <span class="logo-icon">
+                        <img src="images/logo.png" alt="Brand" onerror="this.parentElement.textContent='🔒';">
+                    </span>
+                    Brand
+                </a>
+                <div class="header-icons">
+                    <a href="profile.html" class="header-icon">
+                        <span class="icon">👤</span>Profile
+                    </a>
+                    <a href="messages.html" class="header-icon">
+                        <span class="icon">💬</span>Message
+                    </a>
+                    <a href="orders.html" class="header-icon">
+                        <span class="icon">❤️</span>Orders
+                    </a>
+                    <a href="cart.html" class="header-icon">
+                        <span class="icon">
+                            🛒
+                            <span class="cart-count" id="cartCount">0</span>
+                        </span>
+                        My cart
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main style="background: #F7FAFC; min-height: 80vh; padding: 40px 0;">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> <span>›</span>
+                Categories
+            </div>
+            <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 20px;">All Categories</h1>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                <a href="product-listing.html?category=electronics" style="background: white; border: 1px solid var(--border-color); border-radius: 6px; padding: 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">📱</div>
+                    <h3 style="font-size: 15px;">Electronics</h3>
+                </a>
+                <a href="product-listing.html?category=clothing" style="background: white; border: 1px solid var(--border-color); border-radius: 6px; padding: 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">👕</div>
+                    <h3 style="font-size: 15px;">Clothing</h3>
+                </a>
+                <a href="product-listing.html?category=accessories" style="background: white; border: 1px solid var(--border-color); border-radius: 6px; padding: 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">👜</div>
+                    <h3 style="font-size: 15px;">Accessories</h3>
+                </a>
+                <a href="product-listing.html?category=home" style="background: white; border: 1px solid var(--border-color); border-radius: 6px; padding: 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🏠</div>
+                    <h3 style="font-size: 15px;">Home & Living</h3>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span class="copyright">© 2023 Ecommerce.</span>
+                <span class="language-select">🇺🇸 English ▴</span>
+            </div>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', updateCartCount);</script>
+</body>
+</html>
